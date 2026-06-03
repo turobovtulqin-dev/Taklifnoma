@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To'lqinbek & Gulsevar - Taklifnoma</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .container {
+            max-width: 450px;
+            width: 100%;
+            background: #262626;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #d4af37;
+        }
+        h1 {
+            color: #d4af37;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .names {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #fff;
+        }
+        .date {
+            font-size: 1.3em;
+            color: #d4af37;
+            letter-spacing: 2px;
+        }
+        .quote {
+            font-style: italic;
+            margin: 30px 0;
+            color: #b3b3b3;
+            border-left: 3px solid #d4af37;
+            padding-left: 10px;
+        }
+        .timer {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px dashed #d4af37;
+        }
+        .timer-item {
+            font-size: 1.2em;
+        }
+        .timer-item span {
+            display: block;
+            font-size: 0.6em;
+            color: #a6a6a6;
+        }
+        .details {
+            margin-top: 30px;
+            text-align: left;
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .btn {
+            display: inline-block;
+            background: #d4af37;
+            color: #1a1a1a;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #fff;
+            box-shadow: 0 0 15px #d4af37;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <p style="color: #a6a6a6; letter-spacing: 3px;">SIZGA TAKLIFNOMA KELDI</p>
+    <div class="names">To'lqinbek & Gulsevar</div>
+    <div class="date">27 . 07 . 2027</div>
+    
+    <div class="quote">
+        "Va U ularning qalblarini birlashtirdi"<br>
+        <small>- Al-Anfol, 63</small>
+    </div>
+
+    <p>To'ygacha qolgan vaqt:</p>
+    <div class="timer">
+        <div class="timer-item" id="days">00<span>KUN</span></div>
+        <div class="timer-item" id="hours">00<span>SOAT</span></div>
+        <div class="timer-item" id="minutes">00<span>DAQIQA</span></div>
+        <div class="timer-item" id="seconds">00<span>SONIYA</span></div>
+    </div>
+
+    <div class="details">
+        <p><strong>Boshlanishi:</strong> 18:00 da</p>
+        <p><strong>Manzil:</strong> Kattaqoʻrgʻon — Juma yo'nalishi</p>
+        <p><strong>To'yxona:</strong> "Marjon" to'ylar maskani</p>
+    </div>
+
+    <a href="https://maps.google.com" target="_blank" class="btn">🗺️ Xaritada ko'rish</a>
+    <p style="margin-top: 25px; font-size: 0.9em; color: #d4af37;">Sizni ko'rishdan xursandmiz!</p>
+</div>
+
+<script>
+    // Ortga hisoblash taymeri uchun skript
+    const countDownDate = new Date("July 27, 2027 18:00:00").getTime();
+
+    const x = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = countDownDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerHTML = days + "<span>KUN</span>";
+        document.getElementById("hours").innerHTML = hours + "<span>SOAT</span>";
+        document.getElementById("minutes").innerHTML = minutes + "<span>DAQIQA</span>";
+        document.getElementById("seconds").innerHTML = seconds + "<span>SONIYA</span>";
+
+        if (distance < 0) {
+            clearInterval(x);
+            document.querySelector(".timer").innerHTML = "To'y boshlandi!";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
